@@ -1,0 +1,37 @@
+{
+    "model": "claude-sonnet-4-5",
+    "maxTokens": 8192,
+    "temperature": 0.3,
+    "maxTurns": 15,
+    "includeCoAuthoredBy": true,
+    "preferredNotifChannel": "terminal",
+    "cleanupPeriodDays": 30,
+
+    "permissions": {
+        "allow": [
+            "Read",
+            "Write",
+            "Bash(ls:*)",
+            "Bash(cd:*)",
+            "Bash(pwd:*)",
+            "Bash(git:*)",
+            "Bash(python:*)",
+            "Bash(python3:*)",
+            "Bash(pip:*)"
+        ],
+        "deny": [
+            "Bash(rm -rf *)",
+            "Bash(sudo *)",
+            "Bash(chmod 777 *)"
+        ]
+    },
+
+    "hooks": {
+        "FileWrite": [],
+        "SessionEnd": []
+    },
+
+    "env": {
+        "PYTHONIOENCODING": "utf-8"
+    }
+}
